@@ -41,6 +41,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 9. RSVP Copy Phone Number
   initRsvpCopy();
+
+  // 10. Copy Wedding Hashtag
+  initHashtagCopy();
 });
 
 /* ==========================================================================
@@ -1125,8 +1128,28 @@ function initHeroVideoAutoplay() {
 }
 
 /* ==========================================================================
-   9. RSVP Copy Phone Number
+   9. RSVP Copy Phone Number & Wedding Hashtag Copy
    ========================================================================== */
+function copyTextToClipboard(text, onSuccess) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopyText(text, onSuccess));
+  } else {
+    fallbackCopyText(text, onSuccess);
+  }
+}
+
+function fallbackCopyText(text, callback) {
+  const temp = document.createElement('textarea');
+  temp.value = text;
+  document.body.appendChild(temp);
+  temp.select();
+  try {
+    document.execCommand('copy');
+    if (callback) callback();
+  } catch (err) {}
+  document.body.removeChild(temp);
+}
+
 function initRsvpCopy() {
   const copyButtons = document.querySelectorAll('.copy-phone-btn');
   if (!copyButtons.length) return;
@@ -1145,33 +1168,37 @@ function initRsvpCopy() {
         return;
       }
 
-      const showCopied = () => {
+      copyTextToClipboard(phone, () => {
         if (textSpan) textSpan.textContent = 'Copied!';
         btn.style.borderColor = 'var(--gold-amber)';
         setTimeout(() => {
           if (textSpan) textSpan.textContent = originalText;
           btn.style.borderColor = '';
         }, 2500);
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(phone).then(showCopied).catch(() => fallbackCopy(phone, showCopied));
-      } else {
-        fallbackCopy(phone, showCopied);
-      }
+      });
     });
   });
+}
 
-  function fallbackCopy(text, callback) {
-    const temp = document.createElement('textarea');
-    temp.value = text;
-    document.body.appendChild(temp);
-    temp.select();
-    try {
-      document.execCommand('copy');
-      if (callback) callback();
-    } catch (err) {}
-    document.body.removeChild(temp);
-  }
+function initHashtagCopy() {
+  const hashtagBtns = document.querySelectorAll('.moments-hashtag-btn');
+  if (!hashtagBtns.length) return;
+
+  hashtagBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const hashtag = btn.getAttribute('data-hashtag') || '#JabMiniMetKush';
+      const hintSpan = btn.querySelector('.hashtag-copy-hint');
+      const originalText = hintSpan ? hintSpan.textContent : 'Tap to copy';
+
+      copyTextToClipboard(hashtag, () => {
+        btn.classList.add('is-copied');
+        if (hintSpan) hintSpan.textContent = 'Copied! ✓';
+        setTimeout(() => {
+          btn.classList.remove('is-copied');
+          if (hintSpan) hintSpan.textContent = originalText;
+        }, 2200);
+      });
+    });
+  });
 }
 
