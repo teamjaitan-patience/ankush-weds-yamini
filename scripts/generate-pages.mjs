@@ -94,3 +94,4 @@ for (const cfg of TIERS) {
   writeFileSync(resolve(root, cfg.file), html, 'utf8');
   console.log(`Generated ${cfg.file} (tier: ${cfg.tier})`);
 }
+

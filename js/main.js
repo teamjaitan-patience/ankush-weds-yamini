@@ -42,8 +42,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // 9. RSVP Copy Phone Number
   initRsvpCopy();
 
-  // 10. Copy Wedding Hashtag
+  // 10. Copy Wedding Hashtag & Venue Address
   initHashtagCopy();
+  initVenueAddressCopy();
 });
 
 /* ==========================================================================
@@ -140,6 +141,11 @@ function initFilmLoader() {
       }
     }
 
+    // Prime and play hero video right on user gesture (helps Safari & Chrome)
+    if (window.ensureHeroVideoPlay) {
+      window.ensureHeroVideoPlay();
+    }
+
     const loaderCard = document.querySelector('.loader-inner');
     const logoScreen = document.getElementById('loader-logo-screen');
 
@@ -180,6 +186,9 @@ function initFilmLoader() {
       const musicBtn = document.getElementById('music-toggle-btn');
       if (musicBtn) {
         musicBtn.classList.add('is-visible');
+      }
+      if (window.ensureHeroVideoPlay) {
+        window.ensureHeroVideoPlay();
       }
     }, 1800);
   };
@@ -546,11 +555,11 @@ function initCalendarDownload() {
   if (!saveBtn) return;
 
   const tier = document.body.dataset.inviteTier || 'shw';
-  const venue = 'Krishna Greens, Block H-1, Dwarka Link Rd, Pushpanjali Farms, New Delhi - 110061';
+  const venue = 'Krishna Greens By Mapple Gold, Block H-1, Dwarka Link Rd, Pushpanjali Farms, New Delhi - 110061';
   const baseDesc =
     'With the divine blessings of H. H. Sant Rajinder Singh Ji Maharaj\nWedding Celebrations of Ankush & Yamini\nVenue: ' +
     venue +
-    '\nFor RSVP/Assistance: Rakesh Puri (Bobby) +91 9999266222';
+    '\nMaps: https://maps.app.goo.gl/RjMbq8UqU9RUXnbd8\nFor RSVP/Assistance: Rakesh Puri (Bobby) +91 9999266222';
 
   const tierEvents = {
     shw: {
@@ -1166,41 +1175,73 @@ function initHeroVideoAutoplay() {
   const video = document.getElementById('hero-main-video');
   if (!video) return;
 
-  // Guarantee muted state on properties and attributes (required for unrestricted browser autoplay)
+  // Guarantee muted + inline state on properties and attributes (required for Safari & Chrome autoplay)
   video.muted = true;
   video.defaultMuted = true;
   video.volume = 0;
+  video.playsInline = true;
   video.setAttribute('muted', '');
   video.setAttribute('playsinline', '');
   video.setAttribute('webkit-playsinline', '');
 
   const startPlayback = () => {
     video.muted = true;
+    video.defaultMuted = true;
+    if (video.readyState === 0) {
+      video.load();
+    }
     const playPromise = video.play();
     if (playPromise !== undefined) {
       playPromise.catch(() => {
-        // Will activate on first interaction if blocked by browser policy
+        // Will retry on media ready / user gesture / visibility change
       });
     }
   };
 
+  window.ensureHeroVideoPlay = startPlayback;
+
   // Attempt play immediately and on media ready events
   startPlayback();
-  video.addEventListener('loadeddata', startPlayback, { once: true });
-  video.addEventListener('canplay', startPlayback, { once: true });
+  ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'].forEach((evt) => {
+    video.addEventListener(evt, () => {
+      if (video.paused) startPlayback();
+    });
+  });
 
-  // First interaction fallback (tap/click/scroll)
-  const onFirstInteraction = () => {
-    if (video.paused) {
+  // Resume if video is visible in viewport and paused
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && video.paused) {
+            startPlayback();
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(video);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && video.paused) {
       startPlayback();
     }
-    window.removeEventListener('touchstart', onFirstInteraction);
-    window.removeEventListener('click', onFirstInteraction);
-    window.removeEventListener('scroll', onFirstInteraction);
+  });
+
+  // Interaction fallback (keeps trying until video actually starts playing)
+  const onInteraction = () => {
+    if (video.paused) {
+      startPlayback();
+    } else {
+      window.removeEventListener('touchstart', onInteraction);
+      window.removeEventListener('click', onInteraction);
+      window.removeEventListener('scroll', onInteraction);
+    }
   };
-  window.addEventListener('touchstart', onFirstInteraction, { once: true, passive: true });
-  window.addEventListener('click', onFirstInteraction, { once: true });
-  window.addEventListener('scroll', onFirstInteraction, { once: true, passive: true });
+  window.addEventListener('touchstart', onInteraction, { passive: true });
+  window.addEventListener('click', onInteraction);
+  window.addEventListener('scroll', onInteraction, { passive: true });
 }
 
 /* ==========================================================================
@@ -1272,6 +1313,29 @@ function initHashtagCopy() {
         setTimeout(() => {
           btn.classList.remove('is-copied');
           if (hintSpan) hintSpan.textContent = originalText;
+        }, 2200);
+      });
+    });
+  });
+}
+
+function initVenueAddressCopy() {
+  const copyBtns = document.querySelectorAll('.venue-copy-btn');
+  if (!copyBtns.length) return;
+
+  copyBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const address = btn.getAttribute('data-copy-address');
+      const labelSpan = btn.querySelector('span');
+      const originalText = labelSpan ? labelSpan.textContent : 'Copy Address';
+      if (!address) return;
+
+      copyTextToClipboard(address, () => {
+        if (labelSpan) labelSpan.textContent = 'Address Copied ✓';
+        btn.classList.add('is-copied');
+        setTimeout(() => {
+          if (labelSpan) labelSpan.textContent = originalText;
+          btn.classList.remove('is-copied');
         }, 2200);
       });
     });
