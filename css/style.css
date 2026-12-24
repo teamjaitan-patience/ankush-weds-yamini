@@ -2144,6 +2144,12 @@ h1, h2, h3, h4 {
   align-items: start;
 }
 
+.wishes-container.is-empty {
+  grid-template-columns: 1fr;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
 .wish-form-card {
   background: #ffffff;
   padding: 2.5rem;

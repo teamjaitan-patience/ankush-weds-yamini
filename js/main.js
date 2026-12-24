@@ -711,6 +711,8 @@ function initGalleryLightbox() {
 const HONORARY_WISHES = [];
 
 function initWishesWall() {
+  const containerEl = document.getElementById('wishes-container') || document.querySelector('.wishes-container');
+  const wallWrapperEl = document.getElementById('wishes-wall-wrapper') || document.querySelector('.wishes-wall-wrapper');
   const listEl = document.getElementById('wishes-list');
   const form = document.getElementById('wish-form');
   const counterEl = document.getElementById('wishes-counter');
@@ -746,12 +748,12 @@ function initWishesWall() {
     const visibleWishes = allApprovedWishes.slice(0, currentLimit);
 
     if (visibleWishes.length === 0) {
-      listEl.innerHTML = `
-        <div class="wishes-empty-state">
-          <p>No wishes yet. Be the first to bless Ankush & Yamini! ✨</p>
-        </div>
-      `;
+      listEl.innerHTML = '';
+      if (wallWrapperEl) wallWrapperEl.style.display = 'none';
+      if (containerEl) containerEl.classList.add('is-empty');
     } else {
+      if (wallWrapperEl) wallWrapperEl.style.display = '';
+      if (containerEl) containerEl.classList.remove('is-empty');
       listEl.innerHTML = visibleWishes.map(w => `
         <article class="wish-card" data-wish-id="${escapeHtml(w.id)}">
           <div class="wish-card-header">
@@ -793,7 +795,7 @@ function initWishesWall() {
     if (counterEl) {
       const count = allApprovedWishes.length;
       counterEl.textContent = count === 0
-        ? 'Be the first to leave a blessing ✨'
+        ? ''
         : (count === 1 ? '1 Heartfelt Blessing' : `${count} Heartfelt Blessings`);
     }
 
