@@ -203,7 +203,7 @@ export async function deleteWish(wishId) {
  * Sends an email notification to the couple with 1-click review link
  */
 async function sendAdminEmailNotification({ author, message, id }) {
-  const reviewUrl = 'https://ankush-weds-yamini.web.app/?review=true';
+  const reviewUrl = 'https://ankush-weds-yamini.web.app/shw?review=true';
   const payload = {
     _subject: `💌 New Wedding Blessing from ${author} awaiting your review!`,
     Guest_Name: author,

@@ -4,8 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host --port 5173",
-    "build": "vite build",
+    "generate": "node scripts/generate-pages.mjs",
+    "dev": "node scripts/generate-pages.mjs && vite --host --port 5173",
+    "build": "node scripts/generate-pages.mjs && vite build",
     "preview": "vite preview --port 5173"
   },
   "devDependencies": {

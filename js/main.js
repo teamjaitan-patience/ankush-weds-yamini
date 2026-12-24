@@ -51,6 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
    ========================================================================== */
 function initFilmLoader() {
   const loader = document.getElementById('film-loader');
+  if (!loader) return;
   const fill = document.getElementById('loader-fill');
   const pct = document.getElementById('loader-pct');
   const enterBtn = document.getElementById('loader-enter-btn');
@@ -544,27 +545,103 @@ function initCalendarDownload() {
   const saveBtn = document.getElementById('save-calendar-btn');
   if (!saveBtn) return;
 
+  const tier = document.body.dataset.inviteTier || 'shw';
+  const venue = 'Krishna Greens, Block H-1, Dwarka Link Rd, Pushpanjali Farms, New Delhi - 110061';
+  const baseDesc =
+    'With the divine blessings of H. H. Sant Rajinder Singh Ji Maharaj\nWedding Celebrations of Ankush & Yamini\nVenue: ' +
+    venue +
+    '\nFor RSVP/Assistance: Rakesh Puri (Bobby) +91 9999266222';
+
+  const tierEvents = {
+    shw: {
+      filename: 'Ankush_Yamini_Celebrations_27_28Jan2027.ics',
+      gcalTitle: 'Ankush & Yamini — Sagan, Haldi & Wedding',
+      gcalDates: '20270127T063000Z/20270128T183000Z',
+      gcalDetails: 'Sagan (27 Jan) · Haldi & The Wedding (28 Jan)\n' + baseDesc,
+      icsEvents: [
+        {
+          uid: 'ankush-yamini-sagan-2027@celebration',
+          start: '20270127T063000Z',
+          end: '20270127T143000Z',
+          summary: 'Ankush & Yamini — Sagan Ceremony'
+        },
+        {
+          uid: 'ankush-yamini-haldi-2027@celebration',
+          start: '20270128T043000Z',
+          end: '20270128T083000Z',
+          summary: 'Ankush & Yamini — Haldi Ceremony'
+        },
+        {
+          uid: 'ankush-yamini-wedding-2027@celebration',
+          start: '20270128T113000Z',
+          end: '20270128T183000Z',
+          summary: 'Ankush & Yamini — The Wedding'
+        }
+      ]
+    },
+    sw: {
+      filename: 'Ankush_Yamini_Sagan_Wedding_27_28Jan2027.ics',
+      gcalTitle: 'Ankush & Yamini — Sagan & Wedding',
+      gcalDates: '20270127T063000Z/20270128T183000Z',
+      gcalDetails: 'Sagan (27 Jan) · The Wedding (28 Jan)\n' + baseDesc,
+      icsEvents: [
+        {
+          uid: 'ankush-yamini-sagan-2027@celebration',
+          start: '20270127T063000Z',
+          end: '20270127T143000Z',
+          summary: 'Ankush & Yamini — Sagan Ceremony'
+        },
+        {
+          uid: 'ankush-yamini-wedding-2027@celebration',
+          start: '20270128T113000Z',
+          end: '20270128T183000Z',
+          summary: 'Ankush & Yamini — The Wedding'
+        }
+      ]
+    },
+    w: {
+      filename: 'Ankush_Yamini_Wedding_28Jan2027.ics',
+      gcalTitle: 'Ankush & Yamini — The Wedding',
+      gcalDates: '20270128T113000Z/20270128T183000Z',
+      gcalDetails: 'The Wedding (28 Jan)\n' + baseDesc,
+      icsEvents: [
+        {
+          uid: 'ankush-yamini-wedding-2027@celebration',
+          start: '20270128T113000Z',
+          end: '20270128T183000Z',
+          summary: 'Ankush & Yamini — The Wedding'
+        }
+      ]
+    }
+  };
+
+  const config = tierEvents[tier] || tierEvents.shw;
+
   saveBtn.addEventListener('click', (e) => {
     e.preventDefault();
     const isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
 
     if (isApple) {
-      // Generate standard RFC 5545 .ics blob
+      const escapedDesc = baseDesc.replace(/\n/g, '\\n');
+      const vevents = config.icsEvents.flatMap((ev) => [
+        'BEGIN:VEVENT',
+        `UID:${ev.uid}`,
+        'DTSTAMP:20261021T000000Z',
+        `DTSTART:${ev.start}`,
+        `DTEND:${ev.end}`,
+        `SUMMARY:${ev.summary}`,
+        `DESCRIPTION:${escapedDesc}`,
+        `LOCATION:${venue}`,
+        'STATUS:CONFIRMED',
+        'END:VEVENT'
+      ]);
+
       const icsData = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
         'PRODID:-//AnkushYaminiWedding//EN',
         'CALSCALE:GREGORIAN',
-        'BEGIN:VEVENT',
-        'UID:ankush-yamini-wedding-2027@celebration',
-        'DTSTAMP:20261021T000000Z',
-        'DTSTART:20270128T043000Z', // 10:00 AM IST in UTC
-        'DTEND:20270128T183000Z',
-        'SUMMARY:Ankush & Yamini Wedding Celebrations',
-        'DESCRIPTION:With the divine blessings of H. H. Sant Rajinder Singh Ji Maharaj\\nWedding Celebrations of Ankush & Yamini\\nFor RSVP/Assistance: Rakesh Puri (Bobby) +91 9999266222',
-        'LOCATION:Wedding Celebrations',
-        'STATUS:CONFIRMED',
-        'END:VEVENT',
+        ...vevents,
         'END:VCALENDAR'
       ].join('\r\n');
 
@@ -572,17 +649,16 @@ function initCalendarDownload() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Ankush_Yamini_Wedding_28Jan2027.ics';
+      a.download = config.filename;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 10000);
     } else {
-      // Google Calendar URL
       const gcalUrl = new URL('https://calendar.google.com/calendar/render');
       gcalUrl.searchParams.set('action', 'TEMPLATE');
-      gcalUrl.searchParams.set('text', 'Ankush & Yamini Wedding Celebrations');
-      gcalUrl.searchParams.set('dates', '20270128T043000Z/20270128T183000Z');
-      gcalUrl.searchParams.set('details', 'With the divine blessings of H. H. Sant Rajinder Singh Ji Maharaj\nWedding Celebrations of Ankush & Yamini\nFor RSVP/Assistance: Rakesh Puri (Bobby) +91 9999266222');
-      gcalUrl.searchParams.set('location', 'Wedding Celebrations');
+      gcalUrl.searchParams.set('text', config.gcalTitle);
+      gcalUrl.searchParams.set('dates', config.gcalDates);
+      gcalUrl.searchParams.set('details', config.gcalDetails);
+      gcalUrl.searchParams.set('location', venue);
       window.open(gcalUrl.toString(), '_blank', 'noopener,noreferrer');
     }
   });

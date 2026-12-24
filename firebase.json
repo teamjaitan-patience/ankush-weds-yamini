@@ -1,12 +1,26 @@
 {
   "hosting": {
     "public": "dist",
+    "cleanUrls": true,
+    "trailingSlash": false,
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
     ],
     "rewrites": [
+      {
+        "source": "/shw{,/**}",
+        "destination": "/shw.html"
+      },
+      {
+        "source": "/sw{,/**}",
+        "destination": "/sw.html"
+      },
+      {
+        "source": "/w{,/**}",
+        "destination": "/w.html"
+      },
       {
         "source": "**",
         "destination": "/index.html"
