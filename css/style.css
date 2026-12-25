@@ -1027,6 +1027,29 @@ h1, h2, h3, h4 {
   white-space: nowrap;
 }
 
+.invitation-memorial-line {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--ink-secondary);
+  margin-top: 0.35rem;
+  display: block;
+}
+
+.invitation-love-signoff {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--green-sage);
+  margin: 1.25rem 0 0;
+}
+
+.invitation-love-signoff span {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--green-forest);
+}
+
 .invitation-hosts-block {
   margin-bottom: 2rem;
 }
