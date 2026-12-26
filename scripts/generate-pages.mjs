@@ -12,15 +12,15 @@ const WEDDING_KNOT_ICON = `<span class="function-icon-wrap function-icon-wrap--w
 
 const CLOCK_ICON = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" /><path d="M12 7v5l3.2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>`;
 
-const SAGAN_CARD = `        <!-- 1. Sagan -->
+const SAGAN_CARD = `        <!-- 1. Shagna Di Raat -->
         <article class="function-card">
           <div class="function-image-wrap">
-            <img src="images/sagan.jpg" alt="Ankush and Yamini dressed for Sagan" loading="lazy" />
+            <img src="images/sagan.jpg" alt="Ankush and Yamini dressed for Shagna Di Raat" loading="lazy" />
             <span class="function-badge-tag">Ring Ceremony</span>
           </div>
           <div class="function-details">
             <span class="function-eyebrow">Blessings &amp; Sweets</span>
-            <h3 class="function-title">Sagan</h3>
+            <h3 class="function-title">Shagna Di Raat</h3>
             <p class="function-date">
               ${SAGAN_ICON}
               <span>Wednesday, 27 January 2027</span>
@@ -34,15 +34,15 @@ const SAGAN_CARD = `        <!-- 1. Sagan -->
           </div>
         </article>`;
 
-const HALDI_CARD = `        <!-- 2. Haldi -->
+const HALDI_CARD = `        <!-- 2. Phoolon Ki Mehfil -->
         <article class="function-card">
           <div class="function-image-wrap">
-            <img src="images/haldi.jpg" alt="Ankush and Yamini dressed for Haldi" loading="lazy" />
+            <img src="images/haldi.jpg" alt="Ankush and Yamini dressed for Phoolon Ki Mehfil" loading="lazy" />
             <span class="function-badge-tag">Sunshine &amp; Turmeric</span>
           </div>
           <div class="function-details">
             <span class="function-eyebrow">Marigolds &amp; Splashes</span>
-            <h3 class="function-title">Haldi</h3>
+            <h3 class="function-title">Phoolon Ki Mehfil (Haldi)</h3>
             <p class="function-date">
               ${HALDI_ICON}
               <span>Thursday, 28 January 2027</span>
@@ -56,7 +56,7 @@ const HALDI_CARD = `        <!-- 2. Haldi -->
           </div>
         </article>`;
 
-const WEDDING_CARD = `        <!-- 3. The Wedding -->
+const WEDDING_CARD = `        <!-- 3. Varmala & Vows -->
         <article class="function-card featured-wedding">
           <div class="function-image-wrap">
             <img src="images/wedding.jpg" alt="Ankush and Yamini in Royal Wedding Finery" loading="lazy" />
@@ -64,7 +64,7 @@ const WEDDING_CARD = `        <!-- 3. The Wedding -->
           </div>
           <div class="function-details">
             <span class="function-eyebrow">The Sacred Nuptials</span>
-            <h3 class="function-title" style="font-size: 2.3rem;">The Wedding</h3>
+            <h3 class="function-title" style="font-size: 2.3rem;">Varmala &amp; Vows</h3>
             <p class="function-date" style="font-size: 1.15rem; color: var(--gold-amber); font-weight: 600;">
               ${WEDDING_KNOT_ICON}
               <span>Thursday, 28 January 2027</span>
@@ -79,7 +79,7 @@ const WEDDING_CARD = `        <!-- 3. The Wedding -->
                 <span class="wedding-schedule-time">6:00 PM</span>
               </div>
               <div class="wedding-schedule-row">
-                <span class="wedding-schedule-label">Reception of Baraat</span>
+                <span class="wedding-schedule-label">Dinner</span>
                 <span class="wedding-schedule-dots" aria-hidden="true"></span>
                 <span class="wedding-schedule-time">8:00 PM</span>
               </div>
@@ -97,21 +97,21 @@ const TIERS = [
     file: 'shw.html',
     tier: 'shw',
     ogDescription:
-      'With the divine blessings of H. H. Sant Rajinder Singh Ji Maharaj, join us for the Sagan, Haldi & Wedding celebrations of Ankush & Yamini · #JabMiniMetKush.',
+      'With the divine blessings of H. H. Sant Rajinder Singh Ji Maharaj, join us for the Shagna Di Raat, Phoolon Ki Mehfil (Haldi) & Varmala & Vows celebrations of Ankush & Yamini · #JabMiniMetKush.',
     cards: [SAGAN_CARD, HALDI_CARD, WEDDING_CARD].join('\n\n')
   },
   {
     file: 'sw.html',
     tier: 'sw',
     ogDescription:
-      'With the divine blessings of H. H. Sant Rajinder Singh Ji Maharaj, join us for the Sagan & Wedding celebrations of Ankush & Yamini · #JabMiniMetKush.',
+      'With the divine blessings of H. H. Sant Rajinder Singh Ji Maharaj, join us for the Shagna Di Raat & Varmala & Vows celebrations of Ankush & Yamini · #JabMiniMetKush.',
     cards: [SAGAN_CARD, WEDDING_CARD].join('\n\n')
   },
   {
     file: 'w.html',
     tier: 'w',
     ogDescription:
-      'With the divine blessings of H. H. Sant Rajinder Singh Ji Maharaj, join us to celebrate the wedding of Ankush & Yamini on 28 January 2027 · #JabMiniMetKush.',
+      'With the divine blessings of H. H. Sant Rajinder Singh Ji Maharaj, join us for the Varmala & Vows of Ankush & Yamini on 28 January 2027 · #JabMiniMetKush.',
     cards: WEDDING_CARD
   }
 ];

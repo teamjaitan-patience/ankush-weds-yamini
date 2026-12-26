@@ -1674,12 +1674,13 @@ body.is-locked main#main-content {
   white-space: nowrap;
 }
 
-.invitation-memorial-line {
+.invitation-memorial-kicker {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1rem;
-  color: var(--ink-secondary);
-  margin-top: 0.2rem;
+  font-size: 0.96rem;
+  color: var(--gold-amber);
+  font-weight: 500;
+  margin-top: 0.35rem;
   display: block;
 }
 
@@ -1699,6 +1700,59 @@ body.is-locked main#main-content {
   width: 56px;
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(200, 143, 54, 0.55), transparent);
+}
+
+.invitation-tribute-box {
+  max-width: 480px;
+  margin: 1.35rem auto 0.25rem;
+  padding: 0.9rem 1.25rem;
+  border-radius: 12px;
+  background: rgba(247, 241, 229, 0.62);
+  border: 1px solid rgba(200, 143, 54, 0.28);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.24rem;
+}
+
+.invitation-tribute-kicker {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-amber);
+  font-weight: 600;
+}
+
+.invitation-tribute-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--ink-secondary);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.invitation-tribute-names {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--green-forest);
+  margin: 0.08rem 0 0;
+  line-height: 1.35;
+}
+
+.invitation-tribute-names em {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-size: 1.2rem;
+  color: var(--gold-amber);
+  margin: 0 0.15rem;
+}
+
+.tribute-person {
+  display: inline;
 }
 
 .invitation-love-signoff {
@@ -1745,6 +1799,10 @@ body.is-locked main#main-content {
   line-height: 1.55;
 }
 
+.mobile-line-break {
+  display: inline;
+}
+
 .invitation-couple-stack {
   display: flex;
   flex-direction: column;
@@ -1773,7 +1831,8 @@ body.is-locked main#main-content {
   font-family: var(--font-serif);
   font-size: 1rem;
   font-style: italic;
-  color: var(--ink-muted);
+  font-weight: 600;
+  color: var(--ink-secondary);
   margin: 0;
 }
 
@@ -4369,9 +4428,9 @@ body.admin-mode .wish-delete-btn {
     letter-spacing: clamp(0.04em, 0.6vw, 0.12em);
     white-space: nowrap;
   }
-  .invitation-memorial-line {
-    font-size: 0.9rem;
-    line-height: 1.4;
+  .invitation-memorial-kicker {
+    font-size: 0.88rem;
+    margin-top: 0.25rem;
   }
   .invitation-hosts-block {
     margin-bottom: 0.95rem;
@@ -4385,9 +4444,12 @@ body.admin-mode .wish-delete-btn {
     margin: 0.2rem 0;
   }
   .invitation-request-text {
-    font-size: 0.98rem;
+    font-size: clamp(0.9rem, 3.85vw, 0.98rem);
     line-height: 1.5;
     max-width: 100%;
+  }
+  .mobile-line-break {
+    display: block;
   }
   .invitation-couple-stack {
     gap: 0.18rem;
@@ -4407,6 +4469,24 @@ body.admin-mode .wish-delete-btn {
   .invitation-footer-badge {
     gap: 0.65rem;
     margin-top: 0.2rem;
+  }
+  .invitation-tribute-box {
+    margin: 1rem auto 0.15rem;
+    padding: 0.78rem 0.9rem;
+  }
+  .invitation-tribute-kicker {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+  }
+  .invitation-tribute-quote {
+    font-size: 0.9rem;
+  }
+  .invitation-tribute-names {
+    font-size: clamp(0.92rem, 4vw, 1.04rem);
+    line-height: 1.48;
+  }
+  .tribute-person {
+    display: block;
   }
   .invitation-gold-line {
     max-width: 44px;

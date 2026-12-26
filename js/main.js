@@ -454,16 +454,16 @@ function initCountdownAndScratch() {
 
   // Universal Pointer Events (handles Touch, Mouse, and Stylus flawlessly)
   canvas.addEventListener('pointerdown', (e) => {
-    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) { }
     startScratch(e);
   });
   canvas.addEventListener('pointermove', moveScratch);
   canvas.addEventListener('pointerup', (e) => {
-    try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+    try { canvas.releasePointerCapture(e.pointerId); } catch (_) { }
     endScratch();
   });
   canvas.addEventListener('pointercancel', (e) => {
-    try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+    try { canvas.releasePointerCapture(e.pointerId); } catch (_) { }
     endScratch();
   });
 
@@ -583,67 +583,67 @@ function initCalendarDownload() {
   const tierEvents = {
     shw: {
       filename: 'Ankush_Yamini_Celebrations_27_28Jan2027.ics',
-      gcalTitle: 'Ankush & Yamini — Sagan, Haldi & Wedding',
+      gcalTitle: 'Ankush & Yamini — Shagna Di Raat, Phoolon Ki Mehfil (Haldi) & Varmala & Vows',
       gcalDates: '20270127T133000Z/20270128T213000Z',
       gcalDetails:
-        'Sagan: 27 Jan · 7:00 PM | Haldi: 28 Jan · 11:00 AM | Wedding (28 Jan): Sehrabandi 6:00 PM · Reception of Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein\n' +
+        'Shagna Di Raat: 27 Jan · 7:00 PM | Phoolon Ki Mehfil (Haldi): 28 Jan · 11:00 AM | Varmala & Vows (28 Jan): Sehrabandi 6:00 PM · Dinner 8:00 PM · Pheras Taaron Ki Chhaon Mein\n' +
         baseDesc,
       icsEvents: [
         {
           uid: 'ankush-yamini-sagan-2027@celebration',
           start: '20270127T133000Z',
           end: '20270127T180000Z',
-          summary: 'Ankush & Yamini — Sagan Ceremony (7:00 PM)'
+          summary: 'Ankush & Yamini — Shagna Di Raat (7:00 PM)'
         },
         {
           uid: 'ankush-yamini-haldi-2027@celebration',
           start: '20270128T053000Z',
           end: '20270128T093000Z',
-          summary: 'Ankush & Yamini — Haldi Ceremony (11:00 AM)'
+          summary: 'Ankush & Yamini — Phoolon Ki Mehfil (Haldi) (11:00 AM)'
         },
         {
           uid: 'ankush-yamini-wedding-2027@celebration',
           start: '20270128T123000Z',
           end: '20270128T213000Z',
-          summary: 'Ankush & Yamini — The Wedding (Sehrabandi 6:00 PM · Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein)'
+          summary: 'Ankush & Yamini — Varmala & Vows (Sehrabandi 6:00 PM · Dinner 8:00 PM · Pheras Taaron Ki Chhaon Mein)'
         }
       ]
     },
     sw: {
-      filename: 'Ankush_Yamini_Sagan_Wedding_27_28Jan2027.ics',
-      gcalTitle: 'Ankush & Yamini — Sagan & Wedding',
+      filename: 'Ankush_Yamini_ShagnaDiRaat_Wedding_27_28Jan2027.ics',
+      gcalTitle: 'Ankush & Yamini — Shagna Di Raat & Varmala & Vows',
       gcalDates: '20270127T133000Z/20270128T213000Z',
       gcalDetails:
-        'Sagan: 27 Jan · 7:00 PM | Wedding (28 Jan): Sehrabandi 6:00 PM · Reception of Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein\n' +
+        'Shagna Di Raat: 27 Jan · 7:00 PM | Varmala & Vows (28 Jan): Sehrabandi 6:00 PM · Dinner 8:00 PM · Pheras Taaron Ki Chhaon Mein\n' +
         baseDesc,
       icsEvents: [
         {
           uid: 'ankush-yamini-sagan-2027@celebration',
           start: '20270127T133000Z',
           end: '20270127T180000Z',
-          summary: 'Ankush & Yamini — Sagan Ceremony (7:00 PM)'
+          summary: 'Ankush & Yamini — Shagna Di Raat (7:00 PM)'
         },
         {
           uid: 'ankush-yamini-wedding-2027@celebration',
           start: '20270128T123000Z',
           end: '20270128T213000Z',
-          summary: 'Ankush & Yamini — The Wedding (Sehrabandi 6:00 PM · Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein)'
+          summary: 'Ankush & Yamini — Varmala & Vows (Sehrabandi 6:00 PM · Dinner 8:00 PM · Pheras Taaron Ki Chhaon Mein)'
         }
       ]
     },
     w: {
-      filename: 'Ankush_Yamini_Wedding_28Jan2027.ics',
-      gcalTitle: 'Ankush & Yamini — The Wedding',
+      filename: 'Ankush_Yamini_Varmala_Vows_28Jan2027.ics',
+      gcalTitle: 'Ankush & Yamini — Varmala & Vows',
       gcalDates: '20270128T123000Z/20270128T213000Z',
       gcalDetails:
-        'Wedding (28 Jan): Sehrabandi 6:00 PM · Reception of Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein\n' +
+        'Varmala & Vows (28 Jan): Sehrabandi 6:00 PM · Dinner 8:00 PM · Pheras Taaron Ki Chhaon Mein\n' +
         baseDesc,
       icsEvents: [
         {
           uid: 'ankush-yamini-wedding-2027@celebration',
           start: '20270128T123000Z',
           end: '20270128T213000Z',
-          summary: 'Ankush & Yamini — The Wedding (Sehrabandi 6:00 PM · Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein)'
+          summary: 'Ankush & Yamini — Varmala & Vows (Sehrabandi 6:00 PM · Dinner 8:00 PM · Pheras Taaron Ki Chhaon Mein)'
         }
       ]
     }
@@ -1359,7 +1359,7 @@ function fallbackCopyText(text, callback) {
   try {
     document.execCommand('copy');
     if (callback) callback();
-  } catch (err) {}
+  } catch (err) { }
   document.body.removeChild(temp);
 }
 
