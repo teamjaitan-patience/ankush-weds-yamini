@@ -1,8 +1,8 @@
 /**
  * Wedding Background Music Controller
- * Song: "Ranjheya Ve" by Zain Zohaib
+ * Song: Ankush Wedding Song
  */
-import audioUrl from '../assets/ranjheya-ve.mp3';
+import audioUrl from '../assets/ankush wedding song.mp3';
 
 class WeddingSongAudio {
   constructor(audioSrc) {
@@ -35,10 +35,10 @@ class WeddingSongAudio {
       this.updateUI(false);
     });
 
-    // Fallback if URL encoding differs
+    // Fallback if relative path needs explicit encoding
     this.audio.addEventListener('error', () => {
-      if (this.audio.src.includes('ranjheya-ve.mp3')) {
-        this.audio.src = 'assets/Ranjheya Ve Zain Zohaib Yratta media.mp3';
+      if (!this.audio.src.includes('ankush%20wedding%20song.mp3')) {
+        this.audio.src = 'assets/ankush%20wedding%20song.mp3';
         this.audio.load();
         if (this.isPlaying && !this.userExplicitlyPaused) {
           this.audio.play().catch(() => {});
@@ -160,4 +160,4 @@ class WeddingSongAudio {
   }
 }
 
-window.weddingAudio = new WeddingSongAudio(audioUrl || 'assets/ranjheya-ve.mp3');
+window.weddingAudio = new WeddingSongAudio(audioUrl || 'assets/ankush wedding song.mp3');

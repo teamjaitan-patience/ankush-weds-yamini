@@ -203,19 +203,33 @@ export async function deleteWish(wishId) {
  * Sends an email notification to the couple with 1-click review link
  */
 async function sendAdminEmailNotification({ author, message, id }) {
-  const reviewUrl = 'https://ankush-weds-yamini.web.app/shw?review=true';
+  const isLocal =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  const reviewBase = isLocal
+    ? `${window.location.origin}/shw.html`
+    : 'https://ankush-weds-yamini.web.app/shw';
+  const encodedId = encodeURIComponent(id || '');
+  const reviewUrl = `${reviewBase}?review=true`;
+  const approveUrl = `${reviewBase}?review=true&action=approve&id=${encodedId}`;
+  const declineUrl = `${reviewBase}?review=true&action=decline&id=${encodedId}`;
   const payload = {
-    _subject: `💌 New Wedding Blessing from ${author} awaiting your review!`,
+    _subject: `💌 New Wedding Blessing from ${author} awaiting approval`,
+    _captcha: 'false',
+    _template: 'table',
+    Site: typeof window !== 'undefined' ? window.location.origin : 'https://ankush-weds-yamini.web.app',
     Guest_Name: author,
     Heartfelt_Message: message,
-    Status: 'Pending Review',
-    Review_and_Approve_Link: reviewUrl,
-    _replyto: 'noreply@ankush-weds-yamini.web.app'
+    Status: 'Pending Approval (Hidden until approved)',
+    Approve_Permission_Link: approveUrl,
+    Decline_Permission_Link: declineUrl,
+    Review_All_Wishes_Link: reviewUrl,
+    Admin_Passcode: '2027'
   };
 
   try {
     // Send via FormSubmit service directly to teamjaitan@gmail.com
-    await fetch('https://formsubmit.co/ajax/teamjaitan@gmail.com', {
+    const res = await fetch('https://formsubmit.co/ajax/teamjaitan@gmail.com', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -223,6 +237,10 @@ async function sendAdminEmailNotification({ author, message, id }) {
       },
       body: JSON.stringify(payload)
     });
+    const result = await res.json().catch(() => ({}));
+    if (!res.ok || result?.success === 'false' || result?.success === false) {
+      console.warn('[FormSubmit] Email notification not delivered:', result?.message || res.statusText);
+    }
   } catch (err) {
     console.warn('FormSubmit notification error (non-fatal):', err);
   }

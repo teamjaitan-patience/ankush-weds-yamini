@@ -53,52 +53,131 @@
          28 JANUARY 2027
          ====================================================================== -->
   <aside id="film-loader" class="film-loader" role="status" aria-live="polite">
-    <div class="loader-inner">
-      <div class="loader-guru-frame">
-        <img class="loader-blessing-badge" src="images/sant-rajinder-singh-ji.jpg"
-          alt="H. H. Sant Rajinder Singh Ji Maharaj" />
-      </div>
-      <p class="loader-divine-kicker">WITH THE DIVINE BLESSINGS OF</p>
-      <h2 class="loader-guru-name">H. H. Sant Rajinder Singh Ji Maharaj</h2>
-
-      <div class="ornament" aria-hidden="true">✧</div>
-
-      <div class="loader-memorial">
-        <p class="loader-memorial-kicker">and in loving memory of</p>
-        <p class="loader-memorial-names">Late Shri Ram Prakash Puri <em>&amp;</em> Late Smt. Bhagwanti Puri</p>
-      </div>
-
-      <div class="loader-announcement">
-        <p class="loader-couple-names">Ankush <em>&</em> Yamini</p>
-        <p class="loader-getting-married">are getting married</p>
-        <p class="loader-on">on</p>
-        <p class="loader-date">28 JANUARY 2027</p>
-      </div>
-
-      <div class="loader-track" id="loader-track" aria-hidden="true">
-        <span class="loader-fill" id="loader-fill"></span>
-      </div>
-      <p class="loader-pct" id="loader-pct">0%</p>
-
-      <button class="loader-enter-btn" id="loader-enter-btn" type="button" style="display: none;">
-        <span>OPEN INVITATION</span>
-        <span aria-hidden="true">✧</span>
-      </button>
-    </div>
-
-    <!-- Full-Screen Logo Reveal on Opening Invitation -->
-    <div class="loader-logo-screen" id="loader-logo-screen" aria-hidden="true">
-      <div class="logo-screen-backdrop"></div>
-      <div class="logo-screen-content">
-        <div class="logo-screen-crest-wrap">
-          <img class="logo-screen-crest" src="images/monogram.png" alt="Ankush &amp; Yamini Monogram Logo" />
-          <div class="logo-screen-aura" aria-hidden="true"></div>
+    <div class="envelope-stage" id="envelope-stage">
+      <!-- Sacred Divine Blessing Crest Crowning the Envelope -->
+      <div class="env-divine-crest" aria-hidden="false">
+        <div class="env-crest-row">
+          <div class="env-crest-halo" aria-hidden="true">
+            <svg class="env-mandala-svg" viewBox="0 0 200 200" fill="none">
+              <circle cx="100" cy="100" r="88" stroke="rgba(200, 143, 54, 0.32)" stroke-width="1" stroke-dasharray="3 5" />
+              <circle cx="100" cy="100" r="78" stroke="rgba(200, 143, 54, 0.22)" stroke-width="0.8" />
+              <g stroke="rgba(200, 143, 54, 0.36)" stroke-width="1">
+                <path d="M100 6 L104 20 L100 24 L96 20 Z" />
+                <path d="M100 194 L104 180 L100 176 L96 180 Z" />
+                <path d="M6 100 L20 104 L24 100 L20 96 Z" />
+                <path d="M194 100 L180 104 L176 100 L180 96 Z" />
+                <path d="M33.5 33.5 L45.5 40.5 L45.5 45.5 L40.5 45.5 Z" />
+                <path d="M166.5 166.5 L154.5 159.5 L154.5 154.5 L159.5 154.5 Z" />
+                <path d="M166.5 33.5 L159.5 45.5 L154.5 45.5 L154.5 40.5 Z" />
+                <path d="M33.5 166.5 L40.5 154.5 L45.5 154.5 L45.5 159.5 Z" />
+              </g>
+            </svg>
+          </div>
+          <span class="env-crest-wing env-crest-wing--left" aria-hidden="true"><span>✧</span></span>
+          <div class="env-divine-portrait">
+            <img src="images/sant-rajinder-singh-ji.jpg" alt="H. H. Sant Rajinder Singh Ji Maharaj" />
+          </div>
+          <span class="env-crest-wing env-crest-wing--right" aria-hidden="true"><span>✧</span></span>
         </div>
-        <div class="logo-screen-text-wrap">
-          <p class="logo-screen-title">Ankush <em>&amp;</em> Yamini</p>
-          <div class="logo-screen-ornament" aria-hidden="true">✧ · ❦ · ✧</div>
-          <p class="logo-screen-subtitle">Opening the invitation…</p>
+
+        <div class="env-divine-blessing">
+          <p class="env-divine-kicker">WITH THE DIVINE BLESSINGS OF</p>
+          <h2 class="env-guru-name">H. H. Sant Rajinder Singh Ji Maharaj</h2>
         </div>
+
+        <div class="env-crest-stem" aria-hidden="true"><span></span></div>
+      </div>
+
+      <!-- Royal Rectangular Wedding Envelope -->
+      <div class="envelope-wrapper" id="envelope-wrapper">
+        <div class="envelope-back" aria-hidden="true">
+          <div class="envelope-liner"></div>
+        </div>
+
+        <!-- Live Site Preview Sheet Emerging Out of the Envelope -->
+        <div class="loader-inner" id="loader-card" aria-hidden="true">
+          <div class="loader-site-preview">
+            <div class="loader-preview-frame">
+              <img src="images/wedding.jpg" alt="Ankush &amp; Yamini" />
+            </div>
+            <p class="loader-preview-names">Ankush <em>&amp;</em> Yamini</p>
+            <p class="loader-preview-date">28 JANUARY 2027</p>
+          </div>
+        </div>
+
+        <!-- Front Pocket with Maharaj Ji Photo & Blessing/Memorial Copy -->
+        <div class="envelope-pocket-front">
+          <svg class="envelope-pocket-svg" viewBox="0 0 640 400" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="envPocketGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbf7ee" />
+                <stop offset="100%" stop-color="#f3e9d5" />
+              </linearGradient>
+              <linearGradient id="envSideLeft" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f7efe0" />
+                <stop offset="100%" stop-color="#ecdec5" />
+              </linearGradient>
+              <linearGradient id="envSideRight" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f5ecdb" />
+                <stop offset="100%" stop-color="#eadac0" />
+              </linearGradient>
+            </defs>
+            <polygon points="0,0 320,126 0,400" fill="url(#envSideLeft)" />
+            <polygon points="640,0 320,126 640,400" fill="url(#envSideRight)" />
+            <polygon points="0,400 0,136 320,104 640,136 640,400" fill="url(#envPocketGrad)" />
+            <polyline points="0,136 320,104 640,136" fill="none" stroke="rgba(200,143,54,0.45)" stroke-width="1.5" />
+          </svg>
+
+          <div class="envelope-front-copy">
+            <div class="env-memorial">
+              <p class="env-memorial-kicker">and in loving memory of</p>
+              <p class="env-memorial-names">Late Shri Ram Prakash Puri <em>&amp;</em> Late Smt. Bhagwanti Puri</p>
+            </div>
+
+            <div class="env-ornament" aria-hidden="true">✧</div>
+
+            <div class="env-announcement">
+              <p class="env-couple-names">Ankush <em>&amp;</em> Yamini</p>
+              <p class="env-getting-married">are getting married <span>on</span> <strong>28 JANUARY 2027</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Triangular Flap (3D hinged) -->
+        <div class="envelope-flap-top" aria-hidden="true">
+          <svg class="envelope-flap-svg" viewBox="0 0 640 132" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="envTopGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffdf8" />
+                <stop offset="100%" stop-color="#f2e6cf" />
+              </linearGradient>
+            </defs>
+            <polygon points="0,0 640,0 320,124" fill="url(#envTopGrad)" />
+            <polyline points="0,0 320,124 640,0" fill="none" stroke="rgba(200,143,54,0.58)" stroke-width="1.7" />
+          </svg>
+        </div>
+
+        <!-- Interactive Antique-Gold Wax Seal -->
+        <button class="envelope-wax-seal" id="envelope-seal-btn" type="button"
+          aria-label="Tap wax seal to open wedding invitation">
+          <span class="wax-seal-burst" aria-hidden="true"></span>
+          <span class="wax-seal-ring" aria-hidden="true"></span>
+          <span class="wax-seal-inner">
+            <img src="images/monogram.png" alt="A &amp; Y Wax Seal" />
+          </span>
+        </button>
+      </div>
+
+      <!-- Loading Progress & Tap Seal Hint below Envelope -->
+      <div class="envelope-footer-status" id="envelope-footer-status">
+        <div class="loader-track" id="loader-track" aria-hidden="true">
+          <span class="loader-fill" id="loader-fill"></span>
+        </div>
+        <p class="loader-pct" id="loader-pct">0%</p>
+        <p class="envelope-tap-hint" id="envelope-tap-hint" style="display: none;">
+          <span>Tap the seal to open invitation</span>
+          <span aria-hidden="true">✧</span>
+        </p>
       </div>
     </div>
   </aside>
@@ -142,7 +221,17 @@
            Keep scrolling
            ==================================================================== -->
     <section class="hero-section" id="hero">
+      <!-- Full-Screen Centered Wedding Couple Animation -->
+      <div class="hero-video-backdrop" aria-hidden="true">
+        <video id="hero-main-video" class="hero-couple-video" autoplay muted loop playsinline webkit-playsinline
+          disableRemotePlayback preload="auto" poster="images/wedding.jpg"
+          aria-label="Animated wedding video of Ankush & Yamini">
+          <source src="images/wedding-animated.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
       <div class="hero-overlay" aria-hidden="true"></div>
+
       <div class="hero-content">
         <!-- Divine Blessing Badge -->
         <div class="hero-divine-blessing">
@@ -155,29 +244,23 @@
           </div>
         </div>
 
-        <!-- Couple Video Frame -->
-        <div class="hero-couple-visual-frame video-frame">
-          <video id="hero-main-video" class="hero-couple-video" autoplay muted loop playsinline webkit-playsinline
-            disableRemotePlayback preload="auto" poster="assets/animated-poster.jpg"
-            aria-label="Animated video of Ankush & Yamini">
-            <source src="assets/animated-ankush-yamini.mp4" type="video/mp4" />
-            Your browser does not support HTML5 video.
-          </video>
-        </div>
+        <div class="hero-couple-spacer" aria-hidden="true"></div>
 
-        <h1 class="hero-names">Ankush <em>&</em> Yamini</h1>
+        <div class="hero-bottom-block">
+          <h1 class="hero-names">Ankush <em>&</em> Yamini</h1>
 
-        <div class="hero-meta-details">
-          <p class="hero-getting-married">Are getting married</p>
-          <p class="hero-date">28 JANUARY 2027</p>
-          <p class="hero-hashtag">#JabMiniMetKush</p>
-        </div>
+          <div class="hero-meta-details">
+            <p class="hero-getting-married">Are getting married</p>
+            <p class="hero-date">28 JANUARY 2027</p>
+            <p class="hero-hashtag">#JabMiniMetKush</p>
+          </div>
 
-        <div class="hero-scroll-prompt">
-          <a href="#invitation" class="scroll-link" aria-label="Keep scrolling to The Invitation">
-            <span class="scroll-text">Keep scrolling</span>
-            <span class="scroll-arrow-anim" aria-hidden="true">↓</span>
-          </a>
+          <div class="hero-scroll-prompt">
+            <a href="#invitation" class="scroll-link" aria-label="Keep scrolling to The Invitation">
+              <span class="scroll-text">Keep scrolling</span>
+              <span class="scroll-arrow-anim" aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -214,33 +297,27 @@
               <span class="invitation-memorial-line">and in loving memory of Late Shri Ram Prakash Puri &amp; Late Smt. Bhagwanti Puri</span>
             </div>
 
+            <div class="invitation-mini-rule" aria-hidden="true"><span>✦</span></div>
+
             <div class="invitation-hosts-block">
               <p class="invitation-hosts-names">Mrs. Sanjana &amp; Mr. Rakesh Puri</p>
+              <p class="invitation-request-text">
+                request your gracious presence at the auspicious wedding celebrations of their beloved son
+              </p>
             </div>
 
-            <p class="invitation-request-text">
-              request your gracious presence at the auspicious wedding celebrations of their beloved son
-            </p>
-
-            <div class="invitation-couple-grid">
-              <div class="invitation-groom-side">
-                <h2 class="invitation-person-title">Ankush</h2>
-                <p class="invitation-relation-desc">S/o Mrs. Sanjana &amp; Mr. Rakesh Puri</p>
-              </div>
-
-              <div class="invitation-with-connector" aria-hidden="true">
-                <span>with</span>
-              </div>
-
-              <div class="invitation-bride-side">
+            <div class="invitation-couple-stack">
+              <h2 class="invitation-person-title">Ankush</h2>
+              <span class="invitation-with-connector" aria-hidden="true">with</span>
+              <div class="invitation-bride-stack">
                 <h2 class="invitation-person-title">Yamini</h2>
-                <p class="invitation-relation-desc">D/o Mrs. Kusum &amp; Mr. Anil Kumar Kohli</p>
+                <p class="invitation-relation-desc">(D/o Mrs. Kusum &amp; Mr. Anil Kumar Kohli)</p>
               </div>
             </div>
 
             <div class="invitation-footer-badge">
               <div class="invitation-gold-line" aria-hidden="true"></div>
-              <p class="invitation-final-date">THURSDAY, 28 JANUARY 2027</p>
+              <p class="invitation-final-date">on Thursday, January 28, 2027</p>
               <div class="invitation-gold-line" aria-hidden="true"></div>
             </div>
 
@@ -263,18 +340,22 @@
         <div class="quote-nature-bg" aria-hidden="true"></div>
         <div class="quote-glass-overlay" aria-hidden="true"></div>
         <div class="quote-content-wrap">
-          <blockquote class="quote-blockquote">
-            <p class="quote-line-main">Love has only a beginning,</p>
-            <p class="quote-line-highlight">It has no end.</p>
-          </blockquote>
-
-          <div class="quote-ornament-divider" aria-hidden="true">
+          <div class="quote-ornament-divider quote-ornament-top" aria-hidden="true">
             <span>✧ · ❦ · ✧</span>
           </div>
+
+          <blockquote class="quote-blockquote">
+            <p class="quote-line-main">&ldquo;Love has only a beginning,</p>
+            <p class="quote-line-highlight">It has no end.&rdquo;</p>
+          </blockquote>
 
           <p class="quote-author">
             <span class="quote-dash" aria-hidden="true">—</span> Sant Darshan Singh Ji Maharaj
           </p>
+
+          <div class="quote-ornament-divider quote-ornament-bottom" aria-hidden="true">
+            <span>✧ · ❦ · ✧</span>
+          </div>
         </div>
       </div>
     </section>
@@ -342,7 +423,7 @@
            The Wedding | Thursday, 28 January 2027 | [Time] | [Venue] | [Dress code]
 
            Short blurbs per event:
-           Sagan: The families come together to bless the union. An afternoon of warmth, sweets and first celebrations.
+           Sagan: The families come together to bless the union. An evening of warmth, sweets and first celebrations.
            Mehndi: Henna, music and laughter. The bride’s hands are painted with love.
            Haldi: Turmeric, marigolds and a lot of joyful chaos. Come dressed to be adorned (and splashed).
            The Wedding: The day we’ve been waiting for. Join us as we take our vows, surrounded by blessings.
@@ -368,11 +449,14 @@
             <span class="function-eyebrow">Blessings &amp; Sweets</span>
             <h3 class="function-title">Sagan</h3>
             <p class="function-date">
-              <span>🗓</span>
+              <span class="function-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="9.2" cy="14.2" r="5" stroke="#c88f36" stroke-width="1.9" /><circle cx="14.8" cy="14.2" r="5" stroke="#b37a24" stroke-width="1.9" /><polygon points="14.8,4.2 17.3,6.4 14.8,8.7 12.3,6.4" fill="#eef6ff" stroke="#c88f36" stroke-width="1.2" stroke-linejoin="round" /><path d="M10.5 6.4L11.6 7.5M19.1 6.4L18 7.5M14.8 2.2V3.4" stroke="#d49c3d" stroke-width="1.2" stroke-linecap="round" /></svg></span>
               <span>Wednesday, 27 January 2027</span>
             </p>
+            <div class="function-time-row">
+              <span class="function-time-pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" /><path d="M12 7v5l3.2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span>7:00 PM</span></span>
+            </div>
             <p class="function-desc">
-              The families come together to bless the union. An afternoon of warmth, sweets and first celebrations.
+              As two families come together in warmth and joy, join us for an enchanting evening of blessings, sweets, and ring ceremony celebrations.
             </p>
           </div>
         </article>
@@ -387,12 +471,29 @@
             <span class="function-eyebrow">The Sacred Nuptials</span>
             <h3 class="function-title" style="font-size: 2.3rem;">The Wedding</h3>
             <p class="function-date" style="font-size: 1.15rem; color: var(--gold-amber); font-weight: 600;">
-              <span>💍</span>
+              <span class="function-icon-wrap function-icon-wrap--wedding" aria-hidden="true"><img src="images/wedding-knot.png" alt="" /></span>
               <span>Thursday, 28 January 2027</span>
             </p>
-            <p class="function-desc" style="font-size: 1.05rem;">
-              The day we’ve been waiting for. Join us as we take our vows, surrounded by blessings.
+            <p class="function-desc" style="font-size: 1.02rem; margin-bottom: 1.15rem;">
+              The sacred day we have been waiting for — join us with your love and blessings as we unite beneath a canopy of stars.
             </p>
+            <div class="function-wedding-schedule" aria-label="Wedding ceremony timings">
+              <div class="wedding-schedule-row">
+                <span class="wedding-schedule-label">Sehrabandi</span>
+                <span class="wedding-schedule-dots" aria-hidden="true"></span>
+                <span class="wedding-schedule-time">6:00 PM</span>
+              </div>
+              <div class="wedding-schedule-row">
+                <span class="wedding-schedule-label">Reception of Baraat</span>
+                <span class="wedding-schedule-dots" aria-hidden="true"></span>
+                <span class="wedding-schedule-time">8:00 PM</span>
+              </div>
+              <div class="wedding-schedule-row wedding-schedule-row--star">
+                <span class="wedding-schedule-label">Pheras</span>
+                <span class="wedding-schedule-dots" aria-hidden="true"></span>
+                <span class="wedding-schedule-time">Taaron Ki Chhaon Mein ✦</span>
+              </div>
+            </div>
           </div>
         </article>
       </div>
@@ -428,12 +529,12 @@
       <div class="section-title-wrap">
         <span class="eyebrow">THE CELEBRATION VENUE</span>
         <h2>Join Us in New Delhi</h2>
-        <p>Amidst lush lawns and warm lights at Pushpanjali Farms, we cannot wait to welcome you.</p>
+        <p>Amidst lush lawns and warm lights at Krishna Greens By Mapple Gold, we cannot wait to welcome you.</p>
       </div>
 
       <div class="venue-showcase-card">
         <div class="venue-showcase-inner">
-          <span class="venue-location-pill">📍 Pushpanjali Farms · New Delhi</span>
+          <span class="venue-location-pill">📍 Krishna Greens By Mapple Gold · New Delhi</span>
           <h3 class="venue-showcase-name">Krishna Greens By Mapple Gold</h3>
           <p class="venue-showcase-address">
             Block H-1, Dwarka Link Rd, Pushpanjali Farms, New Delhi – 110061
@@ -674,6 +775,7 @@
       <p class="footer-divine-note">
         With the divine blessings of H. H. Sant Rajinder Singh Ji Maharaj.
       </p>
+      <button type="button" class="footer-review-link" id="open-review-btn">Review Wishes</button>
     </div>
   </footer>
 
@@ -704,21 +806,35 @@
         <button type="button" class="review-close-btn" id="review-close-btn" aria-label="Close">✕</button>
       </div>
 
-      <div class="review-tabs">
-        <button type="button" class="review-tab-btn is-active" id="tab-pending-btn">
-          Pending Approval (<span id="pending-badge-count">0</span>)
-        </button>
-        <button type="button" class="review-tab-btn" id="tab-approved-btn">
-          Live on Website (<span id="approved-badge-count">0</span>)
-        </button>
+      <!-- Passcode Gate (shown before authentication) -->
+      <div class="review-auth-box" id="review-auth-box">
+        <p class="review-auth-desc">Enter your family passcode to view pending wishes and publish them to both websites.</p>
+        <form class="review-auth-form" id="review-auth-form">
+          <input type="password" inputmode="numeric" class="form-input review-passcode-input" id="review-passcode-input"
+            placeholder="Enter passcode" autocomplete="off" required />
+          <button type="submit" class="btn-primary review-unlock-btn">Unlock</button>
+        </form>
+        <p class="review-auth-error" id="review-auth-error" style="display: none;"></p>
       </div>
 
-      <div class="review-list" id="review-pending-list">
-        <!-- Pending wishes rendered via JS -->
-      </div>
+      <div class="review-panel-body" id="review-panel-body" style="display: none;">
+        <div class="review-action-banner" id="review-action-banner" style="display: none;"></div>
+        <div class="review-tabs">
+          <button type="button" class="review-tab-btn is-active" id="tab-pending-btn">
+            Pending Approval (<span id="pending-badge-count">0</span>)
+          </button>
+          <button type="button" class="review-tab-btn" id="tab-approved-btn">
+            Live on Website (<span id="approved-badge-count">0</span>)
+          </button>
+        </div>
 
-      <div class="review-list" id="review-approved-list" style="display: none;">
-        <!-- Approved wishes rendered via JS -->
+        <div class="review-list" id="review-pending-list">
+          <!-- Pending wishes rendered via JS -->
+        </div>
+
+        <div class="review-list" id="review-approved-list" style="display: none;">
+          <!-- Approved wishes rendered via JS -->
+        </div>
       </div>
     </div>
   </dialog>

@@ -53,10 +53,24 @@ document.addEventListener('DOMContentLoaded', () => {
 function initFilmLoader() {
   const loader = document.getElementById('film-loader');
   if (!loader) return;
+
+  // Skip loader gate directly when opening Admin Review link (?review=true)
+  if (window.location.search.includes('review=') || window.location.search.includes('admin=')) {
+    document.documentElement.classList.remove('is-locked');
+    document.body.classList.remove('is-locked');
+    loader.style.display = 'none';
+    const musicBtn = document.getElementById('music-toggle-btn');
+    if (musicBtn) musicBtn.classList.add('is-visible');
+    return;
+  }
+
   const fill = document.getElementById('loader-fill');
   const pct = document.getElementById('loader-pct');
-  const enterBtn = document.getElementById('loader-enter-btn');
   const track = document.getElementById('loader-track');
+  const envelopeStage = document.getElementById('envelope-stage');
+  const sealBtn = document.getElementById('envelope-seal-btn');
+  const envelopeWrapper = document.getElementById('envelope-wrapper');
+  const tapHint = document.getElementById('envelope-tap-hint');
 
   // Prevent browser scroll restoration and ensure starting strictly at (0, 0)
   if ('scrollRestoration' in history) {
@@ -102,36 +116,41 @@ function initFilmLoader() {
   window.addEventListener('scroll', enforceScrollTop, { passive: true });
 
   let progress = 0;
+  let isReadyToUnseal = false;
+  let isUnsealed = false;
+
+  const markEnvelopeReady = () => {
+    if (isReadyToUnseal) return;
+    isReadyToUnseal = true;
+    if (track) track.style.display = 'none';
+    if (pct) pct.style.display = 'none';
+    if (tapHint) tapHint.style.display = 'inline-flex';
+    if (sealBtn) {
+      sealBtn.classList.add('is-ready');
+    }
+  };
+
   const interval = setInterval(() => {
-    progress += Math.floor(Math.random() * 15) + 10;
+    progress += Math.floor(Math.random() * 20) + 18;
     if (progress >= 100) {
       progress = 100;
       clearInterval(interval);
       if (fill) fill.style.transform = 'scaleX(1)';
       if (pct) pct.textContent = '100%';
-      setTimeout(() => {
-        if (track) track.style.display = 'none';
-        if (pct) pct.style.display = 'none';
-        if (enterBtn) {
-          enterBtn.style.display = 'inline-flex';
-          enterBtn.focus();
-        }
-      }, 400);
+      setTimeout(markEnvelopeReady, 220);
     } else {
       if (fill) fill.style.transform = `scaleX(${progress / 100})`;
       if (pct) pct.textContent = `${progress}%`;
     }
-  }, 120);
+  }, 85);
 
-  let isOpening = false;
-  const unlockSite = () => {
-    if (isOpening) return;
-    isOpening = true;
+  const openEnvelopeAndEnterSite = () => {
+    if (isUnsealed) return;
+    isUnsealed = true;
+    clearInterval(interval);
+    markEnvelopeReady();
 
-    // Ensure scroll position is firmly at top
-    snapToTop();
-
-    // Start ambient background music immediately on user interaction
+    // Start music & prime hero video right on the user's seal-tap gesture
     if (window.weddingAudio) {
       window.weddingAudio.play();
       const musicBtn = document.getElementById('music-toggle-btn');
@@ -140,61 +159,61 @@ function initFilmLoader() {
         musicBtn.innerHTML = '<span>⏸</span>';
       }
     }
-
-    // Prime and play hero video right on user gesture (helps Safari & Chrome)
     if (window.ensureHeroVideoPlay) {
       window.ensureHeroVideoPlay();
     }
 
-    const loaderCard = document.querySelector('.loader-inner');
-    const logoScreen = document.getElementById('loader-logo-screen');
+    if (envelopeStage) {
+      // 1. Seal bursts & dissolves; top flap swings open in 3D
+      envelopeStage.classList.add('is-unsealed');
 
-    // 1. Smoothly fade out the blessing card
-    if (loaderCard) {
-      loaderCard.classList.add('card-fade-out');
+      // 2. Card slides smoothly up out of the open envelope pocket
+      setTimeout(() => {
+        envelopeStage.classList.add('is-card-emerging');
+      }, 380);
+
+      // 3. Card centers forward while envelope recedes
+      setTimeout(() => {
+        envelopeStage.classList.add('is-card-presented');
+      }, 1150);
+
+      // 4. Smoothly transition into the live website
+      setTimeout(() => {
+        envelopeStage.classList.add('is-entering-site');
+        window.removeEventListener('wheel', preventScrollEvent);
+        window.removeEventListener('touchmove', preventScrollEvent);
+        window.removeEventListener('keydown', preventScrollKeys);
+        window.removeEventListener('scroll', enforceScrollTop);
+        document.documentElement.classList.remove('is-locked');
+        document.body.classList.remove('is-locked');
+        snapToTop();
+
+        if (loader) {
+          loader.classList.add('is-done');
+          setTimeout(() => {
+            loader.style.display = 'none';
+          }, 850);
+        }
+        const musicBtn = document.getElementById('music-toggle-btn');
+        if (musicBtn) {
+          musicBtn.classList.add('is-visible');
+        }
+        if (window.ensureHeroVideoPlay) {
+          window.ensureHeroVideoPlay();
+        }
+      }, 2050);
     }
-
-    // 2. Reveal the full-screen royal logo with golden aura & title
-    if (logoScreen) {
-      logoScreen.classList.add('is-active');
-      logoScreen.removeAttribute('aria-hidden');
-    }
-
-    // 3. After 1.8s, smoothly dissolve the entire loader into the hero celebration
-    setTimeout(() => {
-      // Remove scroll locking listeners so user can explore the wedding invitation
-      window.removeEventListener('wheel', preventScrollEvent);
-      window.removeEventListener('touchmove', preventScrollEvent);
-      window.removeEventListener('keydown', preventScrollKeys);
-      window.removeEventListener('scroll', enforceScrollTop);
-      document.documentElement.classList.remove('is-locked');
-      document.body.classList.remove('is-locked');
-      snapToTop();
-
-      if (loader) {
-        loader.classList.add('is-done');
-        // Once the 0.8s CSS fade transition completes, completely remove from DOM hit-testing
-        setTimeout(() => {
-          loader.style.display = 'none';
-          if (logoScreen) {
-            logoScreen.classList.remove('is-active');
-            logoScreen.style.display = 'none';
-          }
-        }, 850);
-      }
-      // Reveal music button once invitation is unlocked
-      const musicBtn = document.getElementById('music-toggle-btn');
-      if (musicBtn) {
-        musicBtn.classList.add('is-visible');
-      }
-      if (window.ensureHeroVideoPlay) {
-        window.ensureHeroVideoPlay();
-      }
-    }, 1800);
   };
 
-  if (enterBtn) {
-    enterBtn.addEventListener('click', unlockSite);
+  if (sealBtn) {
+    sealBtn.addEventListener('click', openEnvelopeAndEnterSite);
+  }
+  if (envelopeWrapper) {
+    envelopeWrapper.addEventListener('click', (e) => {
+      if (!isUnsealed && e.target !== sealBtn) {
+        openEnvelopeAndEnterSite();
+      }
+    });
   }
 }
 
@@ -565,60 +584,66 @@ function initCalendarDownload() {
     shw: {
       filename: 'Ankush_Yamini_Celebrations_27_28Jan2027.ics',
       gcalTitle: 'Ankush & Yamini — Sagan, Haldi & Wedding',
-      gcalDates: '20270127T063000Z/20270128T183000Z',
-      gcalDetails: 'Sagan (27 Jan) · Haldi & The Wedding (28 Jan)\n' + baseDesc,
+      gcalDates: '20270127T133000Z/20270128T213000Z',
+      gcalDetails:
+        'Sagan: 27 Jan · 7:00 PM | Haldi: 28 Jan · 11:00 AM | Wedding (28 Jan): Sehrabandi 6:00 PM · Reception of Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein\n' +
+        baseDesc,
       icsEvents: [
         {
           uid: 'ankush-yamini-sagan-2027@celebration',
-          start: '20270127T063000Z',
-          end: '20270127T143000Z',
-          summary: 'Ankush & Yamini — Sagan Ceremony'
+          start: '20270127T133000Z',
+          end: '20270127T180000Z',
+          summary: 'Ankush & Yamini — Sagan Ceremony (7:00 PM)'
         },
         {
           uid: 'ankush-yamini-haldi-2027@celebration',
-          start: '20270128T043000Z',
-          end: '20270128T083000Z',
-          summary: 'Ankush & Yamini — Haldi Ceremony'
+          start: '20270128T053000Z',
+          end: '20270128T093000Z',
+          summary: 'Ankush & Yamini — Haldi Ceremony (11:00 AM)'
         },
         {
           uid: 'ankush-yamini-wedding-2027@celebration',
-          start: '20270128T113000Z',
-          end: '20270128T183000Z',
-          summary: 'Ankush & Yamini — The Wedding'
+          start: '20270128T123000Z',
+          end: '20270128T213000Z',
+          summary: 'Ankush & Yamini — The Wedding (Sehrabandi 6:00 PM · Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein)'
         }
       ]
     },
     sw: {
       filename: 'Ankush_Yamini_Sagan_Wedding_27_28Jan2027.ics',
       gcalTitle: 'Ankush & Yamini — Sagan & Wedding',
-      gcalDates: '20270127T063000Z/20270128T183000Z',
-      gcalDetails: 'Sagan (27 Jan) · The Wedding (28 Jan)\n' + baseDesc,
+      gcalDates: '20270127T133000Z/20270128T213000Z',
+      gcalDetails:
+        'Sagan: 27 Jan · 7:00 PM | Wedding (28 Jan): Sehrabandi 6:00 PM · Reception of Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein\n' +
+        baseDesc,
       icsEvents: [
         {
           uid: 'ankush-yamini-sagan-2027@celebration',
-          start: '20270127T063000Z',
-          end: '20270127T143000Z',
-          summary: 'Ankush & Yamini — Sagan Ceremony'
+          start: '20270127T133000Z',
+          end: '20270127T180000Z',
+          summary: 'Ankush & Yamini — Sagan Ceremony (7:00 PM)'
         },
         {
           uid: 'ankush-yamini-wedding-2027@celebration',
-          start: '20270128T113000Z',
-          end: '20270128T183000Z',
-          summary: 'Ankush & Yamini — The Wedding'
+          start: '20270128T123000Z',
+          end: '20270128T213000Z',
+          summary: 'Ankush & Yamini — The Wedding (Sehrabandi 6:00 PM · Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein)'
         }
       ]
     },
     w: {
       filename: 'Ankush_Yamini_Wedding_28Jan2027.ics',
       gcalTitle: 'Ankush & Yamini — The Wedding',
-      gcalDates: '20270128T113000Z/20270128T183000Z',
-      gcalDetails: 'The Wedding (28 Jan)\n' + baseDesc,
+      gcalDates: '20270128T123000Z/20270128T213000Z',
+      gcalDetails:
+        'Wedding (28 Jan): Sehrabandi 6:00 PM · Reception of Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein\n' +
+        baseDesc,
       icsEvents: [
         {
           uid: 'ankush-yamini-wedding-2027@celebration',
-          start: '20270128T113000Z',
-          end: '20270128T183000Z',
-          summary: 'Ankush & Yamini — The Wedding'
+          start: '20270128T123000Z',
+          end: '20270128T213000Z',
+          summary: 'Ankush & Yamini — The Wedding (Sehrabandi 6:00 PM · Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein)'
         }
       ]
     }
@@ -723,6 +748,13 @@ function initWishesWall() {
   // Moderation Dialog elements
   const reviewDialog = document.getElementById('review-dialog');
   const reviewCloseBtn = document.getElementById('review-close-btn');
+  const reviewAuthBox = document.getElementById('review-auth-box');
+  const reviewAuthForm = document.getElementById('review-auth-form');
+  const reviewPasscodeInput = document.getElementById('review-passcode-input');
+  const reviewAuthError = document.getElementById('review-auth-error');
+  const reviewPanelBody = document.getElementById('review-panel-body');
+  const reviewActionBanner = document.getElementById('review-action-banner');
+  const openReviewBtn = document.getElementById('open-review-btn');
   const tabPendingBtn = document.getElementById('tab-pending-btn');
   const tabApprovedBtn = document.getElementById('tab-approved-btn');
   const reviewPendingList = document.getElementById('review-pending-list');
@@ -849,31 +881,93 @@ function initWishesWall() {
   );
 
   /* ---------------- Admin Review Moderation Modal ---------------- */
-  function checkAdminAuth(callback) {
-    if (localStorage.getItem('ay_admin_authenticated') === 'true') {
-      callback();
-      return;
+  const reviewUrlParams = new URLSearchParams(window.location.search);
+  const urlAction = reviewUrlParams.get('action');
+  const urlWishId = reviewUrlParams.get('id');
+  let urlActionProcessed = false;
+
+  async function runPendingUrlAction() {
+    if (urlActionProcessed || !urlAction || !urlWishId) return;
+    if (localStorage.getItem('ay_admin_authenticated') !== 'true') return;
+    urlActionProcessed = true;
+
+    try {
+      if (urlAction === 'approve') {
+        await approveWish(urlWishId);
+        if (reviewActionBanner) {
+          reviewActionBanner.className = 'review-action-banner is-success';
+          reviewActionBanner.textContent = '✅ Wish approved and published live on both websites!';
+          reviewActionBanner.style.display = 'block';
+        }
+        if (tabApprovedBtn) tabApprovedBtn.click();
+      } else if (urlAction === 'decline') {
+        await deleteWish(urlWishId);
+        if (reviewActionBanner) {
+          reviewActionBanner.className = 'review-action-banner is-declined';
+          reviewActionBanner.textContent = '❌ Wish declined and removed.';
+          reviewActionBanner.style.display = 'block';
+        }
+      }
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, '', `${window.location.pathname}?review=true`);
+      }
+    } catch (err) {
+      console.error('Could not process review action link:', err);
+      if (reviewActionBanner) {
+        reviewActionBanner.className = 'review-action-banner is-error';
+        reviewActionBanner.textContent = '⚠️ Could not complete action automatically. Please use Approve / Decline below.';
+        reviewActionBanner.style.display = 'block';
+      }
     }
-    const pin = prompt('Enter Secret Passcode to Review Wishes:');
-    if (pin === '2027' || pin === 'admin') {
-      localStorage.setItem('ay_admin_authenticated', 'true');
+  }
+
+  function syncReviewAuthState() {
+    const isAuthed = localStorage.getItem('ay_admin_authenticated') === 'true';
+    if (isAuthed) {
       document.body.classList.add('admin-mode');
-      callback();
-    } else if (pin !== null) {
-      alert('Incorrect passcode.');
+      if (reviewAuthBox) reviewAuthBox.style.display = 'none';
+      if (reviewPanelBody) reviewPanelBody.style.display = 'flex';
+      runPendingUrlAction();
+    } else {
+      if (reviewAuthBox) reviewAuthBox.style.display = 'block';
+      if (reviewPanelBody) reviewPanelBody.style.display = 'none';
+      if (reviewAuthError) reviewAuthError.style.display = 'none';
     }
   }
 
   function openReviewModal() {
     if (!reviewDialog) return;
-    checkAdminAuth(() => {
+    syncReviewAuthState();
+    if (!reviewDialog.open) {
       reviewDialog.showModal();
+    }
+    if (localStorage.getItem('ay_admin_authenticated') !== 'true' && reviewPasscodeInput) {
+      setTimeout(() => reviewPasscodeInput.focus(), 60);
+    }
+  }
+
+  if (reviewAuthForm) {
+    reviewAuthForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pin = reviewPasscodeInput ? reviewPasscodeInput.value.trim() : '';
+      if (pin === '2027' || pin === 'admin') {
+        localStorage.setItem('ay_admin_authenticated', 'true');
+        if (reviewPasscodeInput) reviewPasscodeInput.value = '';
+        syncReviewAuthState();
+      } else if (reviewAuthError) {
+        reviewAuthError.textContent = 'Incorrect passcode. Please try again.';
+        reviewAuthError.style.display = 'block';
+      }
     });
   }
 
   // Auto-open if ?review=true or ?admin=1 is in URL
   if (window.location.search.includes('review=') || window.location.search.includes('admin=')) {
-    setTimeout(() => openReviewModal(), 500);
+    setTimeout(() => openReviewModal(), 200);
+  }
+
+  if (openReviewBtn) {
+    openReviewBtn.addEventListener('click', openReviewModal);
   }
 
   // Eyebrow 5-tap trigger
