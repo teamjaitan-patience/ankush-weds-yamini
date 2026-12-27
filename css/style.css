@@ -3611,11 +3611,43 @@ body.admin-mode .wish-delete-btn {
   margin-bottom: 1.75rem;
 }
 
+.rsvp-people-grid {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .rsvp-person-block {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+@media (min-width: 901px) {
+  .rsvp-cards-grid.is-single {
+    max-inline-size: 900px;
+  }
+
+  .rsvp-people-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+    align-items: stretch;
+  }
+
+  .rsvp-people-grid .rsvp-contact-divider {
+    display: none;
+  }
+
+  .rsvp-people-grid .rsvp-person-block {
+    padding: 1.65rem 1.35rem;
+    background: rgba(251, 248, 242, 0.65);
+    border: 1px solid rgba(200, 143, 54, 0.25);
+    border-radius: var(--radius-md);
+    justify-content: center;
+  }
 }
 
 .rsvp-contact-name {
